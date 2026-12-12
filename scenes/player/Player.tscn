@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/player/Player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scenes/player/Revolver.gd" id="2_revolver"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_cuerpo"]
+radius = 0.3
+height = 1.7
+
+[sub_resource type="BoxMesh" id="Mesh_revolver"]
+size = Vector3(0.05, 0.1, 0.3)
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.85, 0)
+shape = SubResource("Shape_cuerpo")
+
+[node name="Head" type="Node3D" parent="."]
+position = Vector3(0, 1.55, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
+fov = 70.0
+
+[node name="InteractRay" type="RayCast3D" parent="Head/Camera3D"]
+
+[node name="Revolver" type="Node3D" parent="Head/Camera3D"]
+position = Vector3(0.25, -0.2, -0.45)
+script = ExtResource("2_revolver")
+
+[node name="ShootRay" type="RayCast3D" parent="Head/Camera3D/Revolver"]
+position = Vector3(-0.25, 0.2, 0.45)
+
+[node name="Model" type="MeshInstance3D" parent="Head/Camera3D/Revolver"]
+mesh = SubResource("Mesh_revolver")

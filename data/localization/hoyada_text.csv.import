@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://kr04jcpf18aa"
+
+[deps]
+
+files=["res://data/localization/hoyada_text.es.translation", "res://data/localization/hoyada_text.en.translation"]
+
+source_file="res://data/localization/hoyada_text.csv"
+dest_files=["res://data/localization/hoyada_text.es.translation", "res://data/localization/hoyada_text.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

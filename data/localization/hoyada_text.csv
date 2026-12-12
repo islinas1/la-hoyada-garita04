@@ -1,0 +1,5 @@
+keys,es,en
+UI_INTERACT,"[E] Interactuar","[E] Interact"
+PANEL_GATE_OPEN,"[E] Abrir compuerta","[E] Open Gate"
+PANEL_GATE_CLOSE,"[E] Cerrar compuerta","[E] Close Gate"
+HUD_RELOADING,"Recargando","Reloading"

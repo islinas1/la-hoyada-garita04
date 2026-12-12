@@ -1,0 +1,55 @@
+# =========================================
+# LA HOYADA: Garita 04 — .gitignore
+# =========================================
+
+# --- Godot 4 ---
+# Caché e importaciones: Godot las regenera solo al abrir el proyecto
+.godot/
+# Plantilla de exportación de Android (no la usamos)
+/android/
+# Archivos temporales del editor
+*.tmp
+*.translation.import.tmp
+
+# --- Exportaciones (builds) ---
+# Se regeneran al exportar y pesan mucho
+builds/windows/*
+builds/linux/*
+!builds/**/.gitkeep
+*.exe
+*.pck
+*.x86_64
+*.zip
+
+# --- Blender ---
+# Copias de seguridad automáticas (.blend1, .blend2...)
+*.blend1
+*.blend2
+*.blend@
+
+# --- Krita / Aseprite ---
+*.kra~
+*.png~
+
+# --- Audio ---
+# Proyectos de sesión y grabaciones crudas: van en una carpeta fuera del repo
+*.aup3-shm
+*.aup3-wal
+*.rpp-bak
+raw_audio/
+
+# --- VS Code ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# --- Sistema operativo ---
+Thumbs.db
+desktop.ini
+ehthumbs.db
+.DS_Store
+
+# --- Secretos (por si acaso) ---
+.env
+*.keystore
+export_credentials.cfg
