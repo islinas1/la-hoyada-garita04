@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="VisitorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/VisitorData.gd" id="1_vd"]
+
+[resource]
+script = ExtResource("1_vd")
+id = "ramiro"
+speaker_key = "SPK_RAMIRO"
+is_impostor = false
+arrival_caption_key = "CAP_STEPS"
+arrived_caption_key = "CAP_GLASS"
+body_color = Color(0.42, 0.3, 0.2, 1)
+opening_key = "DLG_V1_OPEN"
+question_keys = PackedStringArray("DLG_V1_Q1", "DLG_V1_Q2", "DLG_V1_Q3")
+answer_keys = PackedStringArray("DLG_V1_A1", "DLG_V1_A2", "DLG_V1_A3")
+answer_caption_keys = PackedStringArray("", "", "")
+show_hands_on_question = 2
+document_on_question = 0
+document_key = "DOC_V1_TICKET"
+reveals_lie_on_question = -1
+uv_glows = false
+uv_reaction_key = "DLG_V1_UV"
+induces_drowsiness = false
+open_key = "DLG_V1_RES_OPEN"
+reject_key = "DLG_V1_RES_REJECT"
+shot_radio_key = "DLG_V1_RES_SHOOT"
+reward_ammo = 3
+reward_battery = 50.0
+reward_mate = 0
+reward_caption_key = "CAP_REWARD_RAMIRO"
+max_health = 34
+walk_speed = 1.8

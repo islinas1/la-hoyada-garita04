@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/DrowsinessOverlay.gd" id="1_drowsy"]
+[ext_resource type="Shader" path="res://shaders/drowsiness_vignette.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="Mat_vineta"]
+shader = ExtResource("2_shader")
+shader_parameter/intensity = 0.0
+
+[node name="DrowsinessOverlay" type="CanvasLayer"]
+layer = 1
+script = ExtResource("1_drowsy")
+
+[node name="Vignette" type="ColorRect" parent="."]
+material = SubResource("Mat_vineta")
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2

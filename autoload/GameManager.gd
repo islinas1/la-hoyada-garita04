@@ -2,14 +2,27 @@ extends Node
 
 signal ammo_changed(cylinder: int, reserve: int)
 signal health_changed(value: int)
+signal battery_changed(value: float)
+signal mate_changed(uses: int)
+signal gate_changed(open: bool)
 signal flag_changed(flag: StringName, value: bool)
+signal player_died(reason_key: StringName)
 
 const CYLINDER_SIZE := 6
-const START_RESERVE := 6   #cantidad de balas
+const START_RESERVE := 6
 const MAX_HEALTH := 100
+const MAX_BATTERY := 100.0
+const START_MATE := 2
 
 var night: int = 1
-var gate_open := false
+var is_dead := false
+
+var gate_open := false:
+	set(v):
+		if v == gate_open:
+			return
+		gate_open = v
+		gate_changed.emit(gate_open)
 
 var cylinder_ammo: int = CYLINDER_SIZE:
 	set(v):
@@ -26,9 +39,17 @@ var health: int = MAX_HEALTH:
 		health = clampi(v, 0, MAX_HEALTH)
 		health_changed.emit(health)
 
+var battery: float = MAX_BATTERY:
+	set(v):
+		battery = clampf(v, 0.0, MAX_BATTERY)
+		battery_changed.emit(battery)
+
+var mate_uses: int = START_MATE:
+	set(v):
+		mate_uses = maxi(v, 0)
+		mate_changed.emit(mate_uses)
 
 var flags: Dictionary = {}
-
 var _night_snapshot: Dictionary = {}
 
 
@@ -37,20 +58,19 @@ func _ready() -> void:
 	TranslationServer.set_locale("es")
 
 
-# municion
+# --- Recursos ----------------------------------------------------------------
 
 func add_ammo(amount: int) -> void:
 	reserve_ammo += amount
 
 
-## balas tomadas
 func take_ammo(amount: int) -> int:
 	var taken: int = mini(amount, reserve_ammo)
 	reserve_ammo -= taken
 	return taken
 
 
-# flags
+# --- Flags -------------------------------------------------------------------
 
 func set_flag(flag: StringName, value: bool = true) -> void:
 	flags[flag] = value
@@ -61,32 +81,43 @@ func has_flag(flag: StringName) -> bool:
 	return flags.get(flag, false)
 
 
-# noches
+# --- Muerte y noches ---------------------------------------------------------
 
-## reinicio de noche
+func kill_player(reason_key: StringName) -> void:
+	if is_dead:
+		return
+	is_dead = true
+	player_died.emit(reason_key)
+
+
 func begin_night(n: int) -> void:
 	night = n
 	_night_snapshot = {
 		"cylinder": cylinder_ammo,
 		"reserve": reserve_ammo,
 		"health": health,
+		"battery": battery,
+		"mate": mate_uses,
 		"flags": flags.duplicate(),
 	}
 
 
-##morir en las Noches 1 y 2 reinicia la noche con el estado del inicio.
+## GDD: morir en las Noches 1 y 2 reinicia la noche con el estado del inicio.
 func restart_night() -> void:
 	if _night_snapshot.is_empty():
 		return
 	flags = _night_snapshot["flags"].duplicate()
 	health = _night_snapshot["health"]
+	battery = _night_snapshot["battery"]
+	mate_uses = _night_snapshot["mate"]
 	reserve_ammo = _night_snapshot["reserve"]
 	cylinder_ammo = _night_snapshot["cylinder"]
 	gate_open = false
+	is_dead = false
 	get_tree().reload_current_scene()
 
 
-# controles
+# --- Controles ---------------------------------------------------------------
 
 func _register_input_actions() -> void:
 	var keys := {
@@ -100,6 +131,7 @@ func _register_input_actions() -> void:
 		"dialogue_1": KEY_1,
 		"dialogue_2": KEY_2,
 		"dialogue_3": KEY_3,
+		"dialogue_reject": KEY_4,
 	}
 	for action in keys:
 		if not InputMap.has_action(action):

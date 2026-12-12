@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="VisitorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/VisitorData.gd" id="1_vd"]
+
+[resource]
+script = ExtResource("1_vd")
+id = "anselmo"
+speaker_key = "SPK_ANSELMO"
+is_impostor = true
+arrival_caption_key = "CAP_TARKA"
+arrived_caption_key = "CAP_DROWSY"
+body_color = Color(0.45, 0.45, 0.48, 1)
+opening_key = "DLG_V2_OPEN"
+question_keys = PackedStringArray("DLG_V2_Q1", "DLG_V2_Q2", "DLG_V2_Q3")
+answer_keys = PackedStringArray("DLG_V2_A1", "DLG_V2_A2", "DLG_V2_A3")
+answer_caption_keys = PackedStringArray("", "CAP_BELL", "")
+show_hands_on_question = 2
+document_on_question = -1
+document_key = ""
+reveals_lie_on_question = 0
+uv_glows = true
+uv_reaction_key = "DLG_V2_UV"
+induces_drowsiness = true
+open_key = "DLG_V2_RES_OPEN"
+reject_key = "DLG_V2_RES_REJECT"
+shot_radio_key = ""
+reward_ammo = 0
+reward_battery = 0.0
+reward_mate = 0
+reward_caption_key = ""
+max_health = 60
+walk_speed = 2.2
