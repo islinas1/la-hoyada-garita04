@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NightData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/NightData.gd" id="1_nd"]
+
+[resource]
+script = ExtResource("1_nd")
+night_number = 1
+title_key = "MSG_NIGHT1_TITLE"
+end_key = "MSG_NIGHT1_END"
+steps = PackedStringArray("title", "radio:RADIO_N1_INTRO", "visitor:res://data/visitors/ramiro.tres", "wait:8", "visitor:res://data/visitors/anselmo.tres", "wait:4", "end")

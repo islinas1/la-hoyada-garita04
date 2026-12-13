@@ -16,6 +16,7 @@ const START_MATE := 2
 
 var night: int = 1
 var is_dead := false
+var is_retry := false   ## true después de morir: la noche se reintenta en modo rápido
 
 var gate_open := false:
 	set(v):
@@ -114,6 +115,7 @@ func restart_night() -> void:
 	cylinder_ammo = _night_snapshot["cylinder"]
 	gate_open = false
 	is_dead = false
+	is_retry = true
 	get_tree().reload_current_scene()
 
 
@@ -132,6 +134,7 @@ func _register_input_actions() -> void:
 		"dialogue_2": KEY_2,
 		"dialogue_3": KEY_3,
 		"dialogue_reject": KEY_4,
+		"skip_line": KEY_SPACE,
 	}
 	for action in keys:
 		if not InputMap.has_action(action):

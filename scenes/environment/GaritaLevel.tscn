@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/DrowsinessOverlay.tscn" id="6_drowsy"]
 [ext_resource type="Script" path="res://scenes/props/MateCup.gd" id="7_mate"]
 [ext_resource type="Script" path="res://scenes/main/NightDirector.gd" id="8_director"]
+[ext_resource type="Script" path="res://scenes/props/Radio.gd" id="9_radio"]
 
 [sub_resource type="Environment" id="Env_noche"]
 background_mode = 1
@@ -54,6 +55,15 @@ material = SubResource("Mat_taza")
 top_radius = 0.05
 bottom_radius = 0.045
 height = 0.1
+[sub_resource type="BoxShape3D" id="Shape_radio"]
+size = Vector3(0.32, 0.2, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_radio"]
+albedo_color = Color(0.36, 0.22, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_radio"]
+material = SubResource("Mat_radio")
+size = Vector3(0.32, 0.2, 0.2)
 
 [node name="GaritaLevel" type="Node3D"]
 
@@ -167,6 +177,16 @@ mesh = SubResource("Mesh_panel")
 [node name="MateCup" type="StaticBody3D" parent="."]
 position = Vector3(-0.45, 0.86, -1.55)
 script = ExtResource("7_mate")
+
+[node name="Radio" type="StaticBody3D" parent="."]
+position = Vector3(1.05, 0.9, -1.7)
+script = ExtResource("9_radio")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Radio"]
+shape = SubResource("Shape_radio")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Radio"]
+mesh = SubResource("Mesh_radio")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MateCup"]
 shape = SubResource("Shape_taza")
